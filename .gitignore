@@ -1,0 +1,40 @@
+# Environment variables and credentials
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+secrets/
+credentials.json
+service-account*.json
+
+# External archives, backups, and temporary files
+*.har
+*.zip
+*.log
+*.tmp
+*.bak
+*.orig
+*.swp
+*~
+backup_original/
+backup_phase1/
+backup_phase2/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Dependencies and local caches
+node_modules/
+.cache/
+.vite/
+.next/
+dist/
+.vercel/
+.netlify/.cache/
