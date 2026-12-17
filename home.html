@@ -955,9 +955,9 @@ window.__modest=weak||coarse;window.__slowNet=slow;})();
 <meta name="tdm-reservation" content="1" />
 <meta name="tdm-policy" content="https://therishithakor.com/legal/" />
 <meta name="author" content="Rishi Thakor" />
-<link rel="icon" href="/favicon.ico" sizes="48x48" />
-<link rel="icon" type="image/png" href="/icon-192.png" sizes="192x192" />
-<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="icon" href="favicon.ico" sizes="48x48" />
+<link rel="icon" type="image/png" href="icon-192.png" sizes="192x192" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
 <meta property="og:type" content="profile" />
 <meta property="og:site_name" content="Rishi Thakor" />
 <meta property="og:locale" content="en_US" />
@@ -1858,7 +1858,9 @@ function liquidReveal(stage, canvas, afterSrc, { brushRadius = 143, decay = 0.01
   const mk = () => { const c = document.createElement('canvas'); return [c, c.getContext('2d')]; };
   const [bwC, bwX] = mk(), [colC, colX] = mk(), [mask, mX] = mk(), [tmp, tX] = mk();
   const bwImg = new Image(), colImg = new Image();
-  bwImg.src = base.currentSrc || base.src; colImg.src = afterSrc;
+  bwImg.src = base.currentSrc || base.src;
+  const loadCol = () => { if (!colImg.src) colImg.src = afterSrc; };
+  if (document.body.classList.contains('ready')) loadCol(); else addEventListener('intro:ready', loadCol, { once: true });
   let W = 1, H = 1, radius = brushRadius * dpr;
   const points = []; let last = null, idle = 999, running = false, showing = false;
 
@@ -2322,6 +2324,7 @@ const toggleMode = () => setMode(getMode() === 'dark' ? 'light' : 'dark');
 /* ---------- Doors: hover cracks a door open; click swings it open and carries you through it ---------- */
 (function doors(){
   // each door is its own page (/photographer etc.)
+  const BASE_DIR = location.protocol === 'file:' ? '' : location.pathname.replace(/[^/]*$/, '');
   const ROUTES = ['web-developer/', 'app-developer/', 'ui-ux-designer/', 'graphic-designer/', 'photographer/'];
   const SLUGS = ['web-developer', 'app-developer', 'ui-ux-designer', 'graphic-designer', 'photographer'];
   // a link like …#photographer lands at the doors and walks straight through that one
@@ -2391,7 +2394,7 @@ const toggleMode = () => setMode(getMode() === 'dark' ? 'light' : 'dark');
       frames.forEach((f, k) => { if (f && k !== i && k !== cur){ f.remove(); frames[k] = null; ready[k] = false; warmed.delete(k); } });
     }
     const f = document.createElement('iframe');
-    f.src = ROUTES[i] + '?embed';
+    f.src = BASE_DIR + ROUTES[i] + '?embed';
     f.title = TITLES[i];
     f.tabIndex = -1;
     f.addEventListener('load', () => { ready[i] = true; if (i === cur) frameReady = true; f.contentWindow?.postMessage({ wall: 'mode', mode: root.dataset.mode === 'dark' ? 'dark' : 'light' }, location.origin === 'null' ? '*' : location.origin); }, { once: true });
@@ -2399,12 +2402,21 @@ const toggleMode = () => setMode(getMode() === 'dark' ? 'light' : 'dark');
   }
   const pick = i => { cur = i; frame = frames[i]; frameReady = !!ready[i]; frames.forEach((f, k) => f && f.classList.toggle('cur', k === i)); };
   const toWall = msg => { try { frame?.contentWindow?.postMessage(msg, location.origin === 'null' ? '*' : location.origin); } catch (e) {} };
-  // start fetching the wall once the doors are near, so a click never waits
+  // start fetching the rooms once the intro has opened and the doors are near, so initial load and Ability Card stay fast
+  const startWarm = () => {
+    const holoEl = $('#holo');
+    let k = 0;
+    const step = () => {
+      if (k > 3) return;
+      if ((holoEl && !holoEl.hidden) || inWall){ setTimeout(step, 1200); return; }
+      warm(k++); setTimeout(step, 1200);
+    };
+    setTimeout(step, 800);
+  };
   if ('IntersectionObserver' in window){
     const near = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)){ near.disconnect();
       if (window.__modest) return;             // phones: each room is mounted on demand instead (warm() on hover/focus/open)
-      // capable devices still pre-fetch, but one room at a time rather than all five at once
-      setTimeout(() => { warm(4); let k = 0; const step = () => { if (k > 3) return; warm(k++); setTimeout(step, 1200); }; setTimeout(step, 1500); }, 600); } }, { rootMargin: '200px' });
+      if (document.body.classList.contains('ready')) startWarm(); else addEventListener('intro:ready', startWarm, { once: true }); } }, { rootMargin: '200px' });
     near.observe(sec);
   }
 
@@ -2655,14 +2667,14 @@ const toggleMode = () => setMode(getMode() === 'dark' ? 'light' : 'dark');
         setTimeout(() => {
           inWall = true;
           wallv.classList.add('live');
-          try { history.pushState({ wall: 1 }, '', ROUTES[i]); pushed = true; } catch (e) { pushed = false; }
+          try { history.pushState({ wall: 1 }, '', BASE_DIR + ROUTES[i]); pushed = true; } catch (e) { pushed = false; }
           document.title = TITLES[i] + ' — 𝙏𝙃𝙀 𝘽𝙃𝘼𝙉𝙐';
           toWall({ wall: 'enter' });
           try { frame.contentWindow.focus(); } catch (e) {}
         }, 0);
       } else {
         veil.innerHTML = ''; veil.className = 'veil veil--glow'; veil.style.clipPath = 'none'; veil.style.transition = 'none'; veil.hidden = false;
-        requestAnimationFrame(() => { location.href = ROUTES[i]; });
+        requestAnimationFrame(() => { location.href = BASE_DIR + ROUTES[i]; });
       }
     }
   }
@@ -2954,15 +2966,7 @@ if (['#works', '#about', '#contact'].includes(location.hash)){
   });
 })();
 
-/* ---------- Lenis smooth scroll ---------- */
-try {
-  if (matchMedia('(hover: none), (pointer: coarse)').matches || root.classList.contains('lite')) throw 0;   // phones and modest devices keep native momentum scrolling
-  const { default: Lenis } = await import('lenis');
-  lenis = new Lenis({ smoothWheel: true }); window.__lenis = lenis;
-  if (!scrollEnabled) lenis.stop();
-  const raf = t => { lenis.raf(t); requestAnimationFrame(raf); };
-  requestAnimationFrame(raf);
-} catch (err) { /* native scrolling as fallback */ }
+/* ---------- Native scrolling (optional vendor/lenis.min.mjs not bundled) ---------- */
 </script>
 
 <script>
@@ -3052,7 +3056,7 @@ try {
     sec.classList.toggle('at-start', p < .002);                // nothing travelled yet: no tail poking above the line
     let i = 0; for (let k = 0; k < N; k++) if (lr.top + list.offsetTop + chs[k].offsetTop < mid + 40) i = k;
     show(i);
-    if (innerWidth >= 768 && !reducedM && !root.classList.contains('lite')) tunnel(p, 0);
+    if (innerWidth >= 768 && !reducedM) tunnel(p, 0);
   }
   const reducedM = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const q = () => { if (!raf) raf = requestAnimationFrame(update); };
@@ -3098,7 +3102,5 @@ try {
   });
 })();
 </script>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"a91e1751439a4fcdb187f7bf0a43bb65","r":1,"spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
-<script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="4dea944b-0c2d-431e-869e-9e389fc63d8e" data-app-host="app.netlify.com" data-account-tier="pro"></script>

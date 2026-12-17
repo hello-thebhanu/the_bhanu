@@ -21,7 +21,6 @@
 <title>Bhanu Prakash — Ability Card</title>
 <style>
 
-@font-face{font-family:"EB Garamond";src:url(../fonts/eb-garamond-latin.woff2) format("woff2");font-weight:400 800;font-display:swap}
 :root{color-scheme:dark;--ink:#c8b48f;--dim:#8a7c68;--hint:#bdaa89}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:#050404;overscroll-behavior:none}
@@ -60,6 +59,26 @@ body.ready .hint.gone{opacity:0;transition-delay:0s;transition-duration:.9s}
 @media (prefers-reduced-motion:reduce){.mark,.hint,#loading,.ld-bar span{transition:none}.ld-ember b,.ld-ember i{animation:none}.ld-ember i{display:none}}
 </style>
 <script type="importmap">{"imports": {"three": "../vendor/three/build/three.module.js", "three/addons/": "../vendor/three/examples/jsm/"}}</script>
+<link rel="modulepreload" href="../vendor/three/build/three.module.js">
+<link rel="modulepreload" href="../vendor/three/build/three.core.js">
+<link rel="modulepreload" href="../vendor/three/examples/jsm/utils/BufferGeometryUtils.js">
+<link rel="modulepreload" href="../vendor/three/examples/jsm/loaders/GLTFLoader.js">
+<link rel="modulepreload" href="../vendor/three/examples/jsm/libs/meshopt_decoder.module.js">
+<link rel="modulepreload" href="../vendor/three/examples/jsm/postprocessing/EffectComposer.js">
+<link rel="modulepreload" href="../vendor/three/examples/jsm/postprocessing/Pass.js">
+<link rel="modulepreload" href="../vendor/three/examples/jsm/postprocessing/RenderPass.js">
+<link rel="modulepreload" href="../vendor/three/examples/jsm/postprocessing/ShaderPass.js">
+<link rel="modulepreload" href="../vendor/three/examples/jsm/postprocessing/MaskPass.js">
+<link rel="modulepreload" href="../vendor/three/examples/jsm/postprocessing/UnrealBloomPass.js">
+<link rel="modulepreload" href="../vendor/three/examples/jsm/shaders/CopyShader.js">
+<link rel="modulepreload" href="../vendor/three/examples/jsm/shaders/LuminosityHighPassShader.js">
+<link rel="preload" as="fetch" crossorigin="anonymous" href="./assets/type.webp">
+<link rel="preload" as="fetch" crossorigin="anonymous" href="./assets/frame.webp">
+<link rel="preload" as="fetch" crossorigin="anonymous" href="./assets/back_clean.webp">
+<link rel="preload" as="fetch" crossorigin="anonymous" href="./assets/rose_aux.webp">
+<link rel="preload" as="fetch" crossorigin="anonymous" href="./assets/subject.webp">
+<link rel="preload" as="fetch" crossorigin="anonymous" href="./assets/frame_aux.webp">
+<link rel="preload" as="fetch" crossorigin="anonymous" href="./assets/background.webp">
 <meta name="google-site-verification" content="dB3k2roAkI1S8861shwLsjVKNyl1q-TjchYYJWrG-18" /></head>
 <body>
 <main style="display:contents">
@@ -6791,13 +6810,13 @@ async function loadTex(loader2, url, color) {
   t.needsUpdate = true;
   return t;
 }
-async function sampleDepth(url, u, v) {
-  const img = await new Promise((ok, err) => {
+async function sampleDepth(src, u, v) {
+  const img = typeof src === "string" ? await new Promise((ok, err) => {
     const i = new __threeuiStorageImage();
     i.onload = () => ok(i);
     i.onerror = err;
-    i.src = url;
-  });
+    i.src = src;
+  }) : src;
   const c = document.createElement("canvas");
   c.width = img.width;
   c.height = img.height;
@@ -6931,7 +6950,7 @@ async function init() {
     await document.fonts.ready;
   } catch (e) {
   }
-  const fireDepth = await sampleDepth(at("fx.webp"), FIRE_BG[0], FIRE_BG[1]);
+  const fireDepth = await sampleDepth(tFx.image, FIRE_BG[0], FIRE_BG[1]);
   const glb = { defines: { GLB_UV: "" } };
   const frameMat = mat(
     FRAME_FRAG,
@@ -7810,7 +7829,5 @@ init().catch((err) => {
   }, 120);
 })();
 </script>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"a91e1751439a4fcdb187f7bf0a43bb65","r":1,"spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
-<script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="4dea944b-0c2d-431e-869e-9e389fc63d8e" data-app-host="app.netlify.com" data-account-tier="pro"></script>
