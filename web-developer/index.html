@@ -43,13 +43,13 @@ h1{font-size:clamp(44px,7vw,84px);font-weight:600;letter-spacing:-.025em;line-he
 .stack{position:relative;padding-bottom:12vh}
 .card{position:sticky;top:calc(var(--nav-h,72px) + 16px + var(--i) * 14px);margin-bottom:6vh;border-radius:28px;background:var(--card);box-shadow:var(--shadow);
   border:1px solid var(--card-line);transform-origin:50% 0;will-change:transform;overflow:hidden}
-.card__in{display:grid;gap:28px;padding:28px;min-height:min(calc(100vh - var(--nav-h,72px) - 120px),720px)}
+.card__in{display:grid;gap:28px;padding:28px;min-height:min(calc(100vh - var(--nav-h,72px) - 120px),720px);contain:layout style}
 @media (min-width:900px){
   .card__in{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;gap:40px;padding:48px 52px}
   .card.flip .card__in{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
   .card.flip .card__info{order:2}
 }
-.card__dim{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;border-radius:inherit}
+.card__dim{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;border-radius:inherit;will-change:opacity}
 .card__meta{display:flex;align-items:center;gap:12px;margin-bottom:22px;font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
 .card__meta .no{color:rgba(var(--fg-rgb),.4)}
 .card__meta i{width:22px;height:1px;background:currentColor;opacity:.5}
@@ -88,8 +88,8 @@ h1{font-size:clamp(44px,7vw,84px);font-weight:600;letter-spacing:-.025em;line-he
   background:linear-gradient(90deg,#8e8a86,#d9d5d0 45%,#b7b2ad 60%,#7e7a76);clip-path:polygon(8% 0,92% 0,100% 100%,0 100%)}
 .mon__foot{width:36%;height:12px;margin:0 auto;border-radius:3px 3px 8px 8px;transform:translateZ(-30px);
   background:linear-gradient(180deg,#e5e1dc,#a9a49f);box-shadow:0 1px 0 rgba(255,255,255,.5) inset}
-.stage::after{content:"";position:absolute;left:18%;right:18%;bottom:14px;height:26px;border-radius:50%;
-  background:radial-gradient(closest-side,rgba(0,0,0,.35),transparent);filter:blur(6px);z-index:-1}
+.stage::after{content:"";position:absolute;left:14%;right:14%;bottom:8px;height:38px;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(0,0,0,.32),rgba(0,0,0,.1) 52%,transparent);z-index:-1}
 html[data-mode="dark"] .stage::after{background:radial-gradient(closest-side,rgba(0,0,0,.8),transparent)}
 
 /* arriving */
@@ -314,17 +314,22 @@ html[data-mode="dark"] .skel::after{background-image:linear-gradient(100deg,#231
 <meta property="og:url" content="https://thebhanu.in/web-developer/" />
 <meta property="og:title" content="Freelance Web Developer — THE BHANU" />
 <meta property="og:description" content="Custom websites and web apps designed and built end to end by Bhanu Prakash (THE BHANU): fast, responsive front-ends with modern UI and AI integration." />
-<meta name="twitter:card" content="summary" />
+<meta property="og:image" content="https://thebhanu.in/og-preview.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="THE BHANU — Bhanu Prakash Portfolio" />
+<meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Freelance Web Developer — THE BHANU" />
 <meta name="twitter:description" content="Custom websites and web apps designed and built end to end by Bhanu Prakash (THE BHANU): fast, responsive front-ends with modern UI and AI integration." />
+<meta name="twitter:image" content="https://thebhanu.in/og-preview.jpg" />
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://thebhanu.in/#bhanu","name":"Bhanu Prakash","alternateName":"THE BHANU","url":"https://thebhanu.in/","jobTitle":"Independent Freelancer, Web & Full-Stack Developer","description":"Building websites, full-stack applications, UI/UX interfaces and AI-powered digital products under THE BHANU.","knowsAbout":["Web development","Full-stack development","UI/UX design","AI-powered products"],"address":{"@type":"PostalAddress","addressCountry":"IN"},"knowsLanguage":["en"],"sameAs":["https://www.instagram.com/_thebrxx_?dmpr=dXViZnpvb2RmYjA4","https://www.linkedin.com/in/hellobhanunagalappagari","https://github.com/hello-thebhanu"],"worksFor":{"@id":"https://thebhanu.in/#org"}},{"@type":"Organization","@id":"https://thebhanu.in/#org","name":"THE BHANU","alternateName":"Bhanu Prakash","url":"https://thebhanu.in/","logo":{"@type":"ImageObject","url":"https://thebhanu.in/icon-192.png","width":192,"height":192},"founder":{"@id":"https://thebhanu.in/#bhanu"},"email":"hello@thebhanu.in","contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"hello@thebhanu.in","availableLanguage":"en","areaServed":["Worldwide"]},"description":"Building websites, full-stack applications, interfaces and AI-powered products remotely."},{"@type":"WebSite","@id":"https://thebhanu.in/#site","url":"https://thebhanu.in/","name":"THE BHANU — Portfolio","publisher":{"@id":"https://thebhanu.in/#bhanu"},"inLanguage":"en"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://thebhanu.in/"},{"@type":"ListItem","position":2,"name":"Freelance Web Developer","item":"https://thebhanu.in/web-developer/"}]}]}</script>
 </head>
 <body>
 <div class="glow" aria-hidden="true"></div>
 <header class="rn" id="rn">
   <div class="rn__in">
-    <nav aria-label="Primary"><ul><li><button data-nav="home">Home</button></li><li><button data-nav="door:0" aria-current=page>Web Development</button></li><li><button data-nav="door:1">App Development</button></li><li><button data-nav="door:2">UI/UX Design</button></li><li><button data-nav="door:3">Graphic Design</button></li><li><button data-nav="about">My story</button></li><li><button data-nav="contact">Contact</button></li></ul></nav>
-    <div class="rn__clock" aria-label="Local time"><span>Local time</span><b data-ftime>—</b><span class="d">•</span><span class="d" data-fdate></span></div>
+    <nav aria-label="Primary"><ul><li><button data-nav="home">Home</button></li><li><button data-nav="door:0" aria-current=page>Web Development</button></li><li><button data-nav="door:1">App Development</button></li><li><button data-nav="door:2">UI/UX Design</button></li><li><button data-nav="door:3">Graphic Design</button></li><li><button data-nav="about">My Story</button></li><li><button data-nav="contact">Contact</button></li></ul></nav>
+    <div class="rn__clock" aria-label="Local time"><span>Local Time</span><b data-ftime>—</b><span class="d">•</span><span class="d" data-fdate></span></div>
     <button class="rn__menu" id="rnMenu" aria-expanded="false" aria-controls="rnPanel"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Menu</span></button>
   </div>
   <div class="rn__panel" id="rnPanel" role="dialog" aria-modal="true" aria-label="Menu">
@@ -332,27 +337,27 @@ html[data-mode="dark"] .skel::after{background-image:linear-gradient(100deg,#231
       <span class="rn__plbl">Menu</span>
       <button class="rn__pclose" id="rnClose" aria-label="Close menu"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
     </div>
-    <div class="rn__plist"><button data-nav="home">Home</button><button data-nav="door:0" aria-current=page>Web Development</button><button data-nav="door:1">App Development</button><button data-nav="door:2">UI/UX Design</button><button data-nav="door:3">Graphic Design</button><button data-nav="about">My story</button><button data-nav="contact">Contact</button></div>
-    <p class="rn__pfoot">Bhanu Prakash — available for new work<br>Replies within 5 hours</p>
+    <div class="rn__plist"><button data-nav="home">Home</button><button data-nav="door:0" aria-current=page>Web Development</button><button data-nav="door:1">App Development</button><button data-nav="door:2">UI/UX Design</button><button data-nav="door:3">Graphic Design</button><button data-nav="about">My Story</button><button data-nav="contact">Contact</button></div>
+    <p class="rn__pfoot">Bhanu Prakash — Available For New Work<br>Replies Within 5 Hours</p>
   </div>
 </header>
 
 <main class="wrap">
-  <div class="top"><a class="chip" href="../#works">← Back to the doors</a></div>
+  <div class="top"><a class="chip" href="../#works">← Back To The Doors</a></div>
   <section class="intro">
     <h1>Web Development</h1>
-    <div><p>Websites, landing pages and interactive tools, built end to end: from layout and interaction to responsive front-end, SEO and launch.</p></div>
+    <div><p>Websites, Landing Pages And Interactive Tools, Built End To End: From Layout And Interaction To Responsive Front-End, SEO And Launch.</p></div>
   </section>
   <section class="stack" id="stack" aria-label="Projects"><!--pre-->
   <article class="card" style="--i:0" aria-labelledby="p0">
     <div class="card__in">
       <div class="card__info">
-        <p class="card__meta"><span>Website build</span></p>
+        <p class="card__meta"><span>Website Build</span></p>
         <h2 id="p0">Sundown Studio</h2>
-        <p class="sub">Studio website</p>
-        <p class="desc">An editorial website for a multi-disciplinary studio that creates spaces and experiences: oversized type, a soft red glow that follows the story and a project list that reveals imagery on hover.</p>
-        <ul class="tags"><li>Design &amp; build</li><li>Motion</li><li>Hover interactions</li></ul>
-        <span class="note">Screen recording of the build</span>
+        <p class="sub">Studio Website</p>
+        <p class="desc">An Editorial Website For A Multi-Disciplinary Studio That Creates Spaces And Experiences: Oversized Type, A Soft Red Glow That Follows The Story And A Project List That Reveals Imagery On Hover.</p>
+        <ul class="tags"><li>Design &amp; Build</li><li>Motion</li><li>Hover Interactions</li></ul>
+        <span class="note">Screen Recording Of The Build</span>
       </div>
       <div class="stage" aria-hidden="true">
         <div class="mon"><div class="mon__body"><div class="mon__screen vid" style="--ar:1280 / 732">
@@ -365,12 +370,12 @@ html[data-mode="dark"] .skel::after{background-image:linear-gradient(100deg,#231
   <article class="card flip" style="--i:1" aria-labelledby="p1">
     <div class="card__in">
       <div class="card__info">
-        <p class="card__meta"><span>Website build</span></p>
-        <h2 id="p1">Personal portfolio</h2>
-        <p class="sub">Product designer portfolio</p>
-        <p class="desc">A dark, type-led portfolio with a large display headline, a project list with hover previews and an about section.</p>
-        <ul class="tags"><li>Design &amp; build</li><li>Typography</li><li>Hover previews</li></ul>
-        <span class="note">Screen recording of the build</span>
+        <p class="card__meta"><span>Website Build</span></p>
+        <h2 id="p1">Personal Portfolio</h2>
+        <p class="sub">Product Designer Portfolio</p>
+        <p class="desc">A Dark, Type-Led Portfolio With A Large Display Headline, A Project List With Hover Previews And An About Section.</p>
+        <ul class="tags"><li>Design &amp; Build</li><li>Typography</li><li>Hover Previews</li></ul>
+        <span class="note">Screen Recording Of The Build</span>
       </div>
       <div class="stage" aria-hidden="true">
         <div class="mon"><div class="mon__body"><div class="mon__screen vid" style="--ar:1280 / 730">
@@ -384,11 +389,11 @@ html[data-mode="dark"] .skel::after{background-image:linear-gradient(100deg,#231
     <div class="card__in">
       <div class="card__info">
         <p class="card__meta"><span>Quicko · Live</span></p>
-        <h2 id="p2">P&amp;L Page for Zerodha</h2>
-        <p class="sub">Broker landing page · pnl.page</p>
-        <p class="desc">Landing page that helps Zerodha users connect their demat account, track profit &amp; loss, download tax-ready reports and share verified P&amp;L with their tax advisor.</p>
-        <ul class="tags"><li>Landing page</li><li>Responsive build</li><li>SEO</li></ul>
-        <a class="live" href="https://pnl.page/brokers/zerodha" target="_blank" rel="noopener noreferrer">Visit live site <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        <h2 id="p2">P&amp;L Page For Zerodha</h2>
+        <p class="sub">Broker Landing Page · Pnl.page</p>
+        <p class="desc">Landing Page That Helps Zerodha Users Connect Their Demat Account, Track Profit &amp; Loss, Download Tax-Ready Reports And Share Verified P&amp;L With Their Tax Advisor.</p>
+        <ul class="tags"><li>Landing Page</li><li>Responsive Build</li><li>SEO</li></ul>
+        <a class="live" href="https://pnl.page/brokers/zerodha" target="_blank" rel="noopener noreferrer">Visit Live Site <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
       </div>
       <div class="stage" aria-hidden="true">
         <div class="mon"><div class="mon__body"><div class="mon__screen">
@@ -403,10 +408,10 @@ html[data-mode="dark"] .skel::after{background-image:linear-gradient(100deg,#231
       <div class="card__info">
         <p class="card__meta"><span>Quicko · Live</span></p>
         <h2 id="p3">Capital Gains Tax Calculator</h2>
-        <p class="sub">Interactive tool · quicko.com</p>
-        <p class="desc">Calculates LTCG and STCG on shares, property, mutual funds and crypto: enter the buy price and sell date to get capital gains tax and indexed cost instantly.</p>
+        <p class="sub">Interactive Tool · quicko.com</p>
+        <p class="desc">Calculates LTCG And STCG On Shares, Property, Mutual Funds And Crypto: Enter The Buy Price And Sell Date To Get Capital Gains Tax And Indexed Cost Instantly.</p>
         <ul class="tags"><li>Calculator</li><li>Interactive UI</li><li>SEO</li></ul>
-        <a class="live" href="https://quicko.com/tools/capital-gains-tax-calculator" target="_blank" rel="noopener noreferrer">Visit live site <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        <a class="live" href="https://quicko.com/tools/capital-gains-tax-calculator" target="_blank" rel="noopener noreferrer">Visit Live Site <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
       </div>
       <div class="stage" aria-hidden="true">
         <div class="mon"><div class="mon__body"><div class="mon__screen">
@@ -421,10 +426,10 @@ html[data-mode="dark"] .skel::after{background-image:linear-gradient(100deg,#231
       <div class="card__info">
         <p class="card__meta"><span>Sandbox · Live</span></p>
         <h2 id="p4">Tax API Cost Calculator</h2>
-        <p class="sub">Pricing tool · sandbox.co.in</p>
-        <p class="desc">Estimates the cost of tax APIs for KYC, Income Tax, TDS and GST: choose a plan, add monthly usage and download a pricing estimate.</p>
-        <ul class="tags"><li>Pricing calculator</li><li>Interactive UI</li><li>Embedded tool</li></ul>
-        <a class="live" href="https://sandbox.co.in/tools/cost-calculator" target="_blank" rel="noopener noreferrer">Visit live site <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        <p class="sub">Pricing Tool · sandbox.co.in</p>
+        <p class="desc">Estimates The Cost Of Tax APIs For KYC, Income Tax, TDS And GST: Choose A Plan, Add Monthly Usage And Download A Pricing Estimate.</p>
+        <ul class="tags"><li>Pricing Calculator</li><li>Interactive UI</li><li>Embedded Tool</li></ul>
+        <a class="live" href="https://sandbox.co.in/tools/cost-calculator" target="_blank" rel="noopener noreferrer">Visit Live Site <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
       </div>
       <div class="stage" aria-hidden="true">
         <div class="mon"><div class="mon__body"><div class="mon__screen">
@@ -438,11 +443,11 @@ html[data-mode="dark"] .skel::after{background-image:linear-gradient(100deg,#231
     <div class="card__in">
       <div class="card__info">
         <p class="card__meta"><span>Quicko · Live</span></p>
-        <h2 id="p5">Tax P&amp;L Report, explained</h2>
-        <p class="sub">Long-form guide · pnl.page</p>
-        <p class="desc">A guide to every sheet of the Tax P&amp;L report: capital gains on shares, mutual funds and real estate, intraday and F&amp;O income, dividends and loss adjustment, with tables and FAQs.</p>
-        <ul class="tags"><li>Content page</li><li>Data tables</li><li>SEO</li></ul>
-        <a class="live" href="https://pnl.page/guides/understand-tax-pnl-report" target="_blank" rel="noopener noreferrer">Visit live site <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        <h2 id="p5">Tax P&amp;L Report, Explained</h2>
+        <p class="sub">Long-Form Guide · Pnl.page</p>
+        <p class="desc">A Guide To Every Sheet Of The Tax P&amp;L Report: Capital Gains On Shares, Mutual Funds And Real Estate, Intraday And F&amp;O Income, Dividends And Loss Adjustment, With Tables And FAQs.</p>
+        <ul class="tags"><li>Content Page</li><li>Data Tables</li><li>SEO</li></ul>
+        <a class="live" href="https://pnl.page/guides/understand-tax-pnl-report" target="_blank" rel="noopener noreferrer">Visit Live Site <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
       </div>
       <div class="stage" aria-hidden="true">
         <div class="mon"><div class="mon__body"><div class="mon__screen">
@@ -456,11 +461,11 @@ html[data-mode="dark"] .skel::after{background-image:linear-gradient(100deg,#231
     <div class="card__in">
       <div class="card__info">
         <p class="card__meta"><span>Quicko · Live</span></p>
-        <h2 id="p6">Capital Gains Statement, explained</h2>
-        <p class="sub">Long-form guide · pnl.page</p>
-        <p class="desc">Walks Indian investors through each section of the Capital Gains Statement: STCG and LTCG on equity shares, mutual funds and real estate.</p>
-        <ul class="tags"><li>Content page</li><li>Data tables</li><li>SEO</li></ul>
-        <a class="live" href="https://pnl.page/guides/understand-capital-gains-statement" target="_blank" rel="noopener noreferrer">Visit live site <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        <h2 id="p6">Capital Gains Statement, Explained</h2>
+        <p class="sub">Long-Form Guide · Pnl.page</p>
+        <p class="desc">Walks Indian Investors Through Each Section Of The Capital Gains Statement: STCG And LTCG On Equity Shares, Mutual Funds And Real Estate.</p>
+        <ul class="tags"><li>Content Page</li><li>Data Tables</li><li>SEO</li></ul>
+        <a class="live" href="https://pnl.page/guides/understand-capital-gains-statement" target="_blank" rel="noopener noreferrer">Visit Live Site <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
       </div>
       <div class="stage" aria-hidden="true">
         <div class="mon"><div class="mon__body"><div class="mon__screen">
@@ -474,26 +479,25 @@ html[data-mode="dark"] .skel::after{background-image:linear-gradient(100deg,#231
 <div class="sfw">
 <footer class="sf" id="contact-footer" aria-labelledby="sfTitle">
   <div class="sf__in">
-    <p class="sf__eye"><i></i>Available for new work</p>
-    <h2 class="sf__h" id="sfTitle">Need something built?<span>Let's make it happen.</span></h2>
-    <p class="sf__p">I'm available for freelance work: websites, apps, interfaces and visual content. Tell me what you need and I'll get back to you within a day.</p>
+    <p class="sf__eye"><i></i>Available For New Work</p>
+    <h2 class="sf__h" id="sfTitle">Need Something Built?<span>Let's Make It Happen.</span></h2>
+    <p class="sf__p">I'm Available For Freelance Work: Websites, Apps, Interfaces And Visual Content. Tell Me What You Need And I'll Get Back To You Within A Day.</p>
     <div class="sf__cta">
-      <button class="sf__btn" data-nav="contact">Hire me <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></b></button>
+      <button class="sf__btn" data-nav="contact">Hire Me <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></b></button>
       <a class="sf__ghost sf__wa" href="https://wa.me/918688697656" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/></svg>WhatsApp</a>
     </div>
     <div class="sf__cols">
       <div><h3>Work</h3><ul class="work"><li><a href="../web-developer/" data-nav="door:0">Web Development</a></li><li><a href="../app-developer/" data-nav="door:1">App Development</a></li><li><a href="../ui-ux-designer/" data-nav="door:2">UI/UX Design</a></li><li><a href="../graphic-designer/" data-nav="door:3">Graphic Design</a></li></ul></div>
-      <div><h3>Navigate</h3><ul><li><a href="../" data-nav="home">Home</a></li><li><a href="../#about" data-nav="about">My story</a></li><li><button data-nav="contact">Contact</button></li></ul></div>
+      <div><h3>Navigate</h3><ul><li><a href="../" data-nav="home">Home</a></li><li><a href="../#about" data-nav="about">My Story</a></li><li><button data-nav="contact">Contact</button></li></ul></div>
       <div><h3>Connect</h3><ul><li><a class="sf__soc" href="mailto:hello@thebhanu.in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>hello@thebhanu.in</a></li><li><a class="sf__soc" href="https://wa.me/918688697656" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/></svg>WhatsApp</a></li><li><a class="sf__soc" href="https://www.instagram.com/_thebrxx_?dmpr=dXViZnpvb2RmYjA4" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".75" fill="currentColor" stroke="none"/></svg>Instagram</a></li><li><a class="sf__soc" href="https://www.linkedin.com/in/hellobhanunagalappagari" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v5M8 8v.01M12 16v-5M16 16v-3a2 2 0 0 0-4 0"/></svg>LinkedIn</a></li><li><a class="sf__soc" href="https://github.com/hello-thebhanu" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>GitHub</a></li></ul></div>
-      <div><h3>Status</h3><ul><li class="st">Available for work</li><li class="st">Remote-first, worldwide</li><li class="st">Local time <span data-ftime>—</span></li></ul></div>
+      <div><h3>Status</h3><ul><li class="st">Available For Work</li><li class="st">Remote-First, Worldwide</li><li class="st">Local Time <span data-ftime>—</span></li></ul></div>
     </div>
-    <div class="sf__bot"><span>© <span data-fyear>2026</span> Bhanu Prakash. Designed and built by Bhanu.</span><button data-nav="top">Back to top ↑</button></div>
+    <div class="sf__bot"><span>© <span data-fyear>2026</span> Bhanu Prakash. Designed And Built By Bhanu.</span><button data-nav="top">Back To Top ↑</button></div>
   </div>
 </footer>
 </div>
-<button class="totop" data-nav="top" aria-label="Back to top"><svg class="ring" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/></svg><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg><span class="lbl">Back to top</span></button>
+<button class="totop" data-nav="top" aria-label="Back to top"><svg class="ring" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/></svg><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg><span class="lbl">Back To Top</span></button>
 
-<script src="../live.js"></script>
 <script>
 const PROJECTS = (window.__room || ((r, d) => d))('web', [{"kind": "Website build", "title": "Sundown Studio", "sub": "Studio website", "desc": "An editorial website for a multi-disciplinary studio that creates spaces and experiences: oversized type, a soft red glow that follows the story and a project list that reveals imagery on hover.", "tags": ["Design & build", "Motion", "Hover interactions"], "video": "project-2.mp4", "poster": "project-2.webp", "ar": "1280 / 732", "bg": "#EBE7DE"}, {"kind": "Website build", "title": "Personal portfolio", "sub": "Product designer portfolio", "desc": "A dark, type-led portfolio with a large display headline, a project list with hover previews and an about section.", "tags": ["Design & build", "Typography", "Hover previews"], "video": "project-4.mp4", "poster": "project-4.webp", "ar": "1280 / 730", "bg": "#000"}, {"kind": "Quicko · Live", "title": "P&L Page for Zerodha", "sub": "Broker landing page · pnl.page", "desc": "Landing page that helps Zerodha users connect their demat account, track profit & loss, download tax-ready reports and share verified P&L with their tax advisor.", "tags": ["Landing page", "Responsive build", "SEO"], "url": "https://pnl.page/brokers/zerodha", "shot": "1-zerodha.webp"}, {"kind": "Quicko · Live", "title": "Capital Gains Tax Calculator", "sub": "Interactive tool · quicko.com", "desc": "Calculates LTCG and STCG on shares, property, mutual funds and crypto: enter the buy price and sell date to get capital gains tax and indexed cost instantly.", "tags": ["Calculator", "Interactive UI", "SEO"], "url": "https://quicko.com/tools/capital-gains-tax-calculator", "shot": "4-quicko-cg.webp"}, {"kind": "Sandbox · Live", "title": "Tax API Cost Calculator", "sub": "Pricing tool · sandbox.co.in", "desc": "Estimates the cost of tax APIs for KYC, Income Tax, TDS and GST: choose a plan, add monthly usage and download a pricing estimate.", "tags": ["Pricing calculator", "Interactive UI", "Embedded tool"], "url": "https://sandbox.co.in/tools/cost-calculator", "shot": "5-sandbox-cost.webp"}, {"kind": "Quicko · Live", "title": "Tax P&L Report, explained", "sub": "Long-form guide · pnl.page", "desc": "A guide to every sheet of the Tax P&L report: capital gains on shares, mutual funds and real estate, intraday and F&O income, dividends and loss adjustment, with tables and FAQs.", "tags": ["Content page", "Data tables", "SEO"], "url": "https://pnl.page/guides/understand-tax-pnl-report", "shot": "2-tax-pnl.webp"}, {"kind": "Quicko · Live", "title": "Capital Gains Statement, explained", "sub": "Long-form guide · pnl.page", "desc": "Walks Indian investors through each section of the Capital Gains Statement: STCG and LTCG on equity shares, mutual funds and real estate.", "tags": ["Content page", "Data tables", "SEO"], "url": "https://pnl.page/guides/understand-capital-gains-statement", "shot": "3-capital-gains.webp"}], '2026-11-08T14:07:44.188Z', 'stack');
 const ARROW = '<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>';
@@ -548,22 +552,49 @@ function restart(o){
   if (o.s){ o.s.pos = 0; o.s.dir = 1; o.s.wait = REST; paint(o.s); }
   if (o.v){ try { o.v.currentTime = 0; } catch (err) {} }
 }
+let activeVid = null;
+function pickVideo(sRects, cRects){
+  if (!window.__live || document.hidden){ screens.forEach(o => { if (o.v && !o.v.paused) o.v.pause(); }); activeVid = null; return; }
+  const ih = innerHeight; let best = null, bestSolid = null;
+  for (let i = 0; i < screens.length; i++){
+    const o = screens[i]; if (!o.v || !o.c.classList.contains('on')) continue;
+    const r = sRects ? sRects[i] : o.scr.getBoundingClientRect(); if (r.height < 1) continue;
+    let top = Math.max(r.top, 0), bot = Math.min(r.bottom, ih);
+    for (let k = i + 1; k < cards.length; k++){ const n = cRects ? cRects[k] : cards[k].getBoundingClientRect(); if (n.top < bot) bot = Math.min(bot, n.top); }
+    const area = Math.max(0, bot - top); if (area < 40) continue;
+    const frac = area / r.height, dist = Math.abs((top + bot) / 2 - ih / 2);
+    if (frac >= 0.4){ if (!bestSolid || dist < bestSolid.dist) bestSolid = { o, dist }; }
+    else if (!best || area > best.area) best = { o, area };
+  }
+  const pick = bestSolid ? bestSolid.o : (best ? best.o : null);
+  if (pick !== activeVid){ screens.forEach(o => { if (o.v && o !== pick && !o.v.paused) o.v.pause(); }); activeVid = pick; }
+  if (pick && pick.v.paused) pick.v.play().catch(() => {});
+}
+let chRaf = 0;
 function checkHidden(){
+  chRaf = 0;
+  // Phase 1: batch all layout reads before any DOM mutations or style writes
+  const ih = innerHeight;
+  const sRects = screens.map(o => o.scr.getBoundingClientRect());
+  const cRects = cards.map(c => c.getBoundingClientRect());
   screens.forEach((o, i) => {
-    const r = o.scr.getBoundingClientRect();
-    let hidden = r.bottom <= 0 || r.top >= innerHeight;
-    if (!hidden) for (let k = i + 1; k < cards.length; k++){ const n = cards[k].getBoundingClientRect(); if (n.top <= r.top + 1 && n.bottom >= r.bottom - 1){ hidden = true; break; } }
+    const r = sRects[i];
+    let hidden = r.bottom <= 0 || r.top >= ih;
+    if (!hidden) for (let k = i + 1; k < cards.length; k++){ const n = cRects[k]; if (n.top <= r.top + 1 && n.bottom >= r.bottom - 1){ hidden = true; break; } }
     if (hidden && !o.hidden) restart(o);
     o.hidden = hidden;
-    if (o.v){ if (hidden) o.v.pause(); else if (o.c.classList.contains('on') && window.__live) o.v.play().catch(() => {}); }
     if (o.s) o.s.covered = hidden;
   });
+  pickVideo(sRects, cRects);
 }
+const qCheckHidden = () => { if (!chRaf) chRaf = requestAnimationFrame(checkHidden); };
 window.__restartAll = () => { screens.forEach(o => { restart(o); if (o.v) o.v.pause(); }); };
-addEventListener('scroll', checkHidden, { passive: true }); addEventListener('resize', checkHidden);
-let lastT = 0;
+addEventListener('scroll', qCheckHidden, { passive: true }); addEventListener('resize', qCheckHidden);
+let lastT = 0, runRaf = 0;
 function run(t){
-  if (!window.__live){ lastT = t; requestAnimationFrame(run); return; }
+  runRaf = 0;
+  if (document.hidden){ lastT = 0; return; }
+  if (!window.__live){ lastT = t; return; }
   const dt = Math.min(64, t - (lastT || t)); lastT = t;
   if (!reduced) for (const s of shots){
     if (s.held || s.covered || !s.c.classList.contains('on') || !s.dist) continue;
@@ -575,29 +606,40 @@ function run(t){
     else if (s.pos <= 0){ s.pos = 0; s.dir = 1; s.wait = REST; }
     paint(s);
   }
-  requestAnimationFrame(run);
+  runRaf = requestAnimationFrame(run);
 }
-requestAnimationFrame(run);
+window.__wakeRun = () => { if (!runRaf && !document.hidden && window.__live){ lastT = 0; runRaf = requestAnimationFrame(run); } };
+document.addEventListener('visibilitychange', () => { if (document.hidden){ if (runRaf){ cancelAnimationFrame(runRaf); runRaf = 0; } lastT = 0; pickVideo(); } else { window.__wakeRun(); pickVideo(); } });
+window.__wakeRun();
 checkHidden();
 // play only what's on screen
-const io = new IntersectionObserver(es => es.forEach(e => {
-  const c = e.target; c.classList.toggle('on', e.isIntersecting);
-  if (e.isIntersecting) c.classList.add('seen');
-  const v = c.querySelector('video'); if (v){ if (e.isIntersecting && window.__live) v.play().catch(() => {}); else v.pause(); }
-}), { threshold: .25 });
+const io = new IntersectionObserver(es => {
+  es.forEach(e => {
+    const c = e.target; c.classList.toggle('on', e.isIntersecting);
+    if (e.isIntersecting) c.classList.add('seen');
+  });
+  pickVideo();
+}, { threshold: .25 });
 cards.forEach(c => io.observe(c));
 // stacking: as the next card slides over, the one beneath settles back a little
-let ticking = false;
+let ticking = false, stackMeta = [], stackLast = cards.map(() => '');
+function measureStack(){ stackMeta = cards.map(c => ({ top: parseFloat(getComputedStyle(c).top) || 0, h: c.offsetHeight || 1 })); }
 function stackFx(){
   ticking = false;
-  cards.forEach((c, i) => {
-    const next = cards[i + 1]; let p = 0;
-    if (next){ const top = parseFloat(getComputedStyle(c).top), h = c.offsetHeight; p = Math.min(1, Math.max(0, (top + h - next.getBoundingClientRect().top) / h)); }
+  if (!stackMeta.length) measureStack();
+  // batch all getBoundingClientRect reads before style writes
+  const nextTops = cards.map((_, i) => cards[i + 1] ? cards[i + 1].getBoundingClientRect().top : 0);
+  for (let i = 0; i < cards.length; i++){
+    const c = cards[i]; let p = 0;
+    if (cards[i + 1]){ const m = stackMeta[i]; p = Math.min(1, Math.max(0, (m.top + m.h - nextTops[i]) / m.h)); }
+    const k = p.toFixed(4);
+    if (k === stackLast[i]) continue;
+    stackLast[i] = k;
     c.style.transform = p ? `scale(${(1 - p * .06).toFixed(4)})` : '';
     c.lastElementChild.style.opacity = (p * .28).toFixed(3);
-  });
+  }
 }
-if (!reduced){ addEventListener('scroll', () => { if (!ticking){ ticking = true; requestAnimationFrame(stackFx); } }, { passive: true }); stackFx(); }
+if (!reduced){ measureStack(); addEventListener('resize', () => { measureStack(); stackLast.fill(''); stackFx(); }); document.fonts?.ready.then(() => { measureStack(); stackFx(); }); addEventListener('scroll', () => { if (!ticking){ ticking = true; requestAnimationFrame(stackFx); } }, { passive: true }); stackFx(); }
 </script>
 <script>
 (() => {
@@ -610,7 +652,7 @@ if (!reduced){ addEventListener('scroll', () => { if (!ticking){ ticking = true;
     if (e.source !== parent) return;                      // only the home page holding this room may steer it
     const m = e.data || {};
     if (m.wall === 'enter'){ root.classList.remove('out'); scrollTo(0, 0); window.__restartAll(); requestAnimationFrame(() => root.classList.add('in'));
-      clearTimeout(window.__liveT); window.__liveT = setTimeout(() => { window.__live = true; checkHidden(); dispatchEvent(new Event('scroll')); }, 650); }
+      clearTimeout(window.__liveT); window.__liveT = setTimeout(() => { window.__live = true; window.__wakeRun?.(); checkHidden(); dispatchEvent(new Event('scroll')); }, 650); }
     if (m.wall === 'exit'){ clearTimeout(window.__liveT); window.__live = false; root.classList.add('out'); root.classList.remove('in'); document.querySelectorAll('video').forEach(v => v.pause()); }
     if (m.wall === 'reset'){ root.classList.remove('out', 'in'); }
     if (m.wall === 'mode'){ if (m.mode === 'dark') root.dataset.mode = 'dark'; else delete root.dataset.mode; }
@@ -706,21 +748,28 @@ if (!reduced){ addEventListener('scroll', () => { if (!ticking){ ticking = true;
         if (m.length > 3 && +m[3] < .5) continue; return (.2126 * m[0] + .7152 * m[1] + .0722 * m[2]) / 255; }
       const m = getComputedStyle(document.body).backgroundColor.match(/[\d.]+/g) || [255,255,255];
       return (m.length > 3 && +m[3] < .5) ? (document.documentElement.dataset.mode === 'dark' ? 0 : 1) : (.2126 * m[0] + .7152 * m[1] + .0722 * m[2]) / 255; };
-    let raf = 0;
+    let raf = 0, maxScroll = 0, lastLumY = -999, lastP = '', lastOn = '';
+    const bot = document.querySelector('.sf__bot');
+    const measureMax = () => { maxScroll = Math.max(0, document.documentElement.scrollHeight - innerHeight); lastLumY = -999; };
     const upd = () => { raf = 0;
-      const max = document.documentElement.scrollHeight - innerHeight, y = scrollY;
-      const bot = document.querySelector('.sf__bot');  // the footer has its own 'Back to top', so step aside once it's on screen
-      tt.classList.toggle('show', y > innerHeight * .9 && !(bot && bot.getBoundingClientRect().top < innerHeight - 8));
-      tt.style.setProperty('--p', max > 0 ? Math.min(1, y / max).toFixed(4) : 0);
-      const r = tt.getBoundingClientRect();
-      tt.style.pointerEvents = 'none';
-      const under = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
-      tt.style.pointerEvents = '';
-      if (under) tt.dataset.on = lum(under) < .45 ? 'dark' : 'light'; };
+      const y = scrollY;
+      const show = y > innerHeight * .9 && !(bot && bot.getBoundingClientRect().top < innerHeight - 8);
+      if (tt.classList.contains('show') !== show) tt.classList.toggle('show', show);
+      const ps = maxScroll > 0 ? Math.min(1, y / maxScroll).toFixed(4) : '0';
+      if (ps !== lastP){ lastP = ps; tt.style.setProperty('--p', ps); }
+      if (show && Math.abs(y - lastLumY) >= 24){
+        lastLumY = y;
+        const r = tt.getBoundingClientRect();
+        tt.style.pointerEvents = 'none';
+        const under = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+        tt.style.pointerEvents = '';
+        if (under){ const on = lum(under) < .45 ? 'dark' : 'light'; if (on !== lastOn){ lastOn = on; tt.dataset.on = on; } }
+      } };
     const q = () => { if (!raf) raf = requestAnimationFrame(upd); };
-    addEventListener('scroll', q, { passive: true }); addEventListener('resize', q);
-    new MutationObserver(q).observe(document.documentElement, { attributes: true, attributeFilter: ['data-mode', 'class'] });
-    upd();
+    const qReset = () => { measureMax(); q(); };
+    addEventListener('scroll', q, { passive: true }); addEventListener('resize', qReset); addEventListener('load', qReset);
+    new MutationObserver(qReset).observe(document.documentElement, { attributes: true, attributeFilter: ['data-mode', 'class'] });
+    measureMax(); upd();
   }
 })();
 </script>
@@ -786,7 +835,7 @@ if (!reduced){ addEventListener('scroll', () => { if (!ticking){ ticking = true;
   });
   panel.addEventListener('click', e => { if (e.target.closest('button[data-nav]')) setMenu(false); });
   matchMedia('(min-width:1200px)').addEventListener('change', e => { if (e.matches) setMenu(false); });
-  const upd = () => rn.classList.toggle('stuck', scrollY > 10); addEventListener('scroll', upd, { passive: true }); upd();
+  let _rnS = null; const upd = () => { const s = scrollY > 10; if (s !== _rnS){ _rnS = s; rn.classList.toggle('stuck', s); } }; addEventListener('scroll', upd, { passive: true }); upd();
   // content that sticks (the project cards) parks below the navbar, never behind it
   const navH = () => { root.style.setProperty('--nav-h', rn.offsetHeight + 'px'); root.style.setProperty('--rn-h', rn.offsetHeight + 'px'); };
   navH(); addEventListener('resize', navH); new ResizeObserver(navH).observe(rn);
@@ -806,7 +855,7 @@ if (!reduced){ addEventListener('scroll', () => { if (!ticking){ ticking = true;
 .ck button[data-ck="yes"]{background:#E8E4E0;color:#1A1818;border-color:transparent}
 @media (max-width:539.98px){.ck{flex-direction:column;align-items:stretch}.ck div button{flex:1}}
 </style>
-<div class="ck" id="ck" role="region" aria-label="Analytics choice" hidden><p>May I count your visit with Google Analytics? It sets cookies.</p><div><button type="button" data-ck="no">No thanks</button><button type="button" data-ck="yes">Allow</button></div></div>
+<div class="ck" id="ck" role="region" aria-label="Analytics choice" hidden><p>May I Count Your Visit With Google Analytics? It Sets Cookies.</p><div><button type="button" data-ck="no">No Thanks</button><button type="button" data-ck="yes">Allow</button></div></div>
 <script>
 (() => {
   const ID = 'G-12PNLHKGHK', K = 'rishi-analytics';

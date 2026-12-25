@@ -83,9 +83,9 @@ body.ready .hint.gone{opacity:0;transition-delay:0s;transition-duration:.9s}
 <body>
 <main style="display:contents">
 <div id="scene" role="img" aria-label="Bhanu Prakash's ability card: web development 90, UI/UX design 85, graphic design 85, app development 75. Move the pointer to tilt it, drag to rotate, double-click or press F to flip it over."></div>
-<p class="mark" aria-hidden="true">Bhanu Prakash<small>Ability card</small></p>
-<p class="hint" id="hint" aria-hidden="true">Hover to tilt &middot; Drag to rotate &middot; Double-click to flip</p>
-<div id="loading" role="progressbar" aria-label="Loading the ability card" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="cl" aria-hidden="true"><p class="cl__name">Bhanu Prakash</p><div class="cl__line"><i></i></div><p class="cl__row"><span>Loading the card</span><b id="ld-pct">0%</b></p><span id="ld-fill" hidden></span><span id="ld-stage" hidden>Charging up</span></div></div>
+<p class="mark" aria-hidden="true">Bhanu Prakash<small>Ability Card</small></p>
+<p class="hint" id="hint" aria-hidden="true">Hover To Tilt &middot; Drag To Rotate &middot; Double-Click To Flip</p>
+<div id="loading" role="progressbar" aria-label="Loading the ability card" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="cl" aria-hidden="true"><p class="cl__name">Bhanu Prakash</p><div class="cl__line"><i></i></div><p class="cl__row"><span>Loading The Card</span><b id="ld-pct">0%</b></p><span id="ld-fill" hidden></span><span id="ld-stage" hidden>Charging Up</span></div></div>
 <script>window.__CARD_ASSETS = {};</script>
 <script type="module">
 var __defProp = Object.defineProperty;
@@ -7204,7 +7204,7 @@ async function init() {
   setInterval(() => {
     const now = performance.now(), gap = Math.min((now - lastWatch) / 1e3, 1.5);
     lastWatch = now;
-    if (now - lastTick < 700 || state.frozen) return;
+    if (document.hidden || now - lastTick < 700 || state.frozen) return;
     for (let i = 0, n = Math.max(1, Math.round(gap * 30)); i < n; i++) step(1 / 30, state.time + 1 / 30);
     renderAll();
   }, 250);
