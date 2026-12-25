@@ -920,6 +920,9 @@ body{margin:0}
 @media (max-width:767.98px){.sf__word .full{display:none}.sf__word .short{display:inline-block}}
 
 .sf__bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.75rem;margin-top:1.75rem;font-size:.8125rem;color:rgba(var(--sf-rgb),.68)}
+/* interactive dot-matrix wordmark behind footer, zero height change */
+.ft-word{position:absolute;inset:0;z-index:0;width:100%;height:100%;overflow:hidden;pointer-events:none}
+.ft-word-canvas{pointer-events:none;display:block;position:absolute;bottom:0;left:0}
 .sf__bot button{padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer}.sf__bot button:hover{color:var(--sf-fg)}
 .sf__legal a{color:inherit;text-decoration:underline;text-underline-offset:.2em;text-decoration-color:rgba(var(--sf-rgb),.35)}.sf__legal a:hover{color:var(--sf-fg)}
 @media (pointer:coarse),(max-width:767.98px){.sf__legal a{min-height:44px;display:inline-flex;align-items:center}}
@@ -1274,6 +1277,7 @@ window.__modest=weak||coarse;window.__slowNet=slow;})();
 </main>
 <div class="sfw">
 <footer class="sf" id="contact-footer" aria-labelledby="sfTitle">
+  <div class="ft-word" id="ftWord" role="img" aria-label="B H A N U"><canvas class="ft-word-canvas" id="ftWordCanvas"></canvas></div>
   <div class="sf__in">
     <p class="sf__eye"><i></i>Available For New Work</p>
     <h2 class="sf__h" id="sfTitle">Need Something Built?<span>Let's Make It Happen.</span></h2>
@@ -3178,6 +3182,239 @@ if (['#works', '#about', '#contact'].includes(location.hash)){
     const c = e.target.closest('[data-ck]'); if (!c) return;
     try { localStorage.setItem(K, c.dataset.ck); } catch (e) {}
     b.hidden = true; if (c.dataset.ck === 'yes') load();
+  });
+})();
+</script>
+<script>
+// Interactive dot-matrix wordmark ("B H A N U") in the CTA footer
+(() => {
+  const wrap = document.getElementById('ftWord');
+  const canvas = document.getElementById('ftWordCanvas');
+  if (!wrap || !canvas) return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  const TEXT = 'BHANU';
+  // THE BHANU warm editorial palette: subtle warm ivory at rest -> dusty blush-rose -> bright warm ivory on move
+  const COLOR_STOPS = [
+    [0,    [232, 228, 224, 0.16]],  // resting dot: subtle #E8E4E0 behind footer text
+    [0.25, [196, 176, 176, 0.58]],  // light move:  #C4B0B0 (dusty rose-taupe accent)
+    [0.6,  [223, 207, 204, 0.84]],  // mid move:    #DFCFCC (warm blush cream)
+    [1,    [243, 238, 236, 1.00]],  // max move:    #F3EEEC (crisp warm ivory)
+  ];
+  const PALETTE = Array.from({ length: 17 }, (_, i) => {
+    const t = i / 16;
+    for (let s = 1; s < COLOR_STOPS.length; s++) {
+      const [p2, c2] = COLOR_STOPS[s];
+      const [p1, c1] = COLOR_STOPS[s - 1];
+      if (t <= p2) {
+        const k = (t - p1) / (p2 - p1);
+        const r = Math.round(c1[0] + (c2[0] - c1[0]) * k);
+        const g = Math.round(c1[1] + (c2[1] - c1[1]) * k);
+        const b = Math.round(c1[2] + (c2[2] - c1[2]) * k);
+        const a = +(c1[3] + (c2[3] - c1[3]) * k).toFixed(3);
+        return `rgba(${r},${g},${b},${a})`;
+      }
+    }
+    return 'rgba(243,238,236,1)';
+  });
+
+  const hitTarget = wrap.closest('footer') || wrap;
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const baseCanvas = document.createElement('canvas');
+  const baseCtx = baseCanvas.getContext('2d');
+  if (!baseCtx) return;
+
+  const fontFor = px => `800 ${px}px 'Onest', ui-sans-serif, system-ui, sans-serif`;
+  const applyTracking = (c, px) => { if ('letterSpacing' in c) c.letterSpacing = `${(px * 0.05).toFixed(2)}px`; };
+
+  let w = 0, h = 0, dpr = 1, step = 7, radius = 3.15, count = 0;
+  let ox = new Float32Array(0), oy = new Float32Array(0);
+  let dx = new Float32Array(0), dy = new Float32Array(0);
+  let vx = new Float32Array(0), vy = new Float32Array(0);
+  let raf = 0, running = false, visible = true, lastSize = '', resizeTimer = 0;
+  const pointer = { x: 0, y: 0, vx: 0, vy: 0, t: 0, active: false };
+
+  function draw() {
+    raf = 0;
+    if (!visible || document.hidden) { running = false; return; }
+    const speed = Math.hypot(pointer.vx, pointer.vy);
+    const moved = [];
+    const buckets = new Uint8Array(count);
+
+    for (let i = 0; i < count; i++) {
+      let fx = 0, fy = 0;
+      if (pointer.active) {
+        const rx = ox[i] + dx[i] - pointer.x;
+        const ry = oy[i] + dy[i] - pointer.y;
+        const d2 = rx * rx + ry * ry;
+        if (d2 < 19600 && d2 > 0.01) {
+          const d = Math.sqrt(d2);
+          const falloff = 1 - d / 140;
+          const f2 = falloff * falloff;
+          const push = f2 * (1.6 + 0.22 * Math.min(speed, 40));
+          const nx = rx / d, ny = ry / d;
+          const swirl = pointer.vx * ry - pointer.vy * rx > 0 ? 0.35 : -0.35;
+          fx += nx * push - ny * push * swirl + pointer.vx * f2 * 0.12;
+          fy += ny * push + nx * push * swirl + pointer.vy * f2 * 0.12;
+        }
+      }
+      let nvx = (vx[i] + fx - 0.07 * dx[i]) * 0.78;
+      let nvy = (vy[i] + fy - 0.07 * dy[i]) * 0.78;
+      let ndx = dx[i] + nvx;
+      let ndy = dy[i] + nvy;
+      if (Math.abs(ndx) < 0.05 && Math.abs(ndy) < 0.05 && Math.abs(nvx) < 0.05 && Math.abs(nvy) < 0.05) {
+        ndx = ndy = nvx = nvy = 0;
+      }
+      vx[i] = nvx; vy[i] = nvy; dx[i] = ndx; dy[i] = ndy;
+      if (ndx || ndy) {
+        moved.push(i);
+        buckets[i] = Math.max(1, Math.min(16, Math.round((Math.hypot(ndx, ndy) / 36) * 16)));
+      }
+    }
+
+    pointer.vx *= 0.85;
+    pointer.vy *= 0.85;
+
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(baseCanvas, 0, 0);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const half = step / 2;
+    for (let k = 0; k < moved.length; k++) {
+      const i = moved[k];
+      ctx.clearRect(ox[i] - half, oy[i] - half, step, step);
+    }
+
+    for (let b = 1; b <= 16; b++) {
+      ctx.beginPath();
+      let any = false;
+      for (let k = 0; k < moved.length; k++) {
+        const i = moved[k];
+        if (buckets[i] !== b) continue;
+        const x = ox[i] + dx[i], y = oy[i] + dy[i];
+        ctx.moveTo(x + radius, y);
+        ctx.arc(x, y, radius, 0, Math.PI * 2);
+        any = true;
+      }
+      if (any) { ctx.fillStyle = PALETTE[b]; ctx.fill(); }
+    }
+
+    if (moved.length || pointer.active) raf = requestAnimationFrame(draw);
+    else running = false;
+  }
+
+  function setPointer(clientX, clientY) {
+    const rect = canvas.getBoundingClientRect();
+    const x = clientX - rect.left, y = clientY - rect.top;
+    const now = performance.now();
+    if (pointer.active) {
+      const s = 16.7 / Math.max(8, now - pointer.t);
+      pointer.vx = 0.5 * pointer.vx + (x - pointer.x) * s * 0.5;
+      pointer.vy = 0.5 * pointer.vy + (y - pointer.y) * s * 0.5;
+    }
+    pointer.x = x; pointer.y = y; pointer.t = now; pointer.active = true;
+    if (!running && visible && !document.hidden) { running = true; raf = requestAnimationFrame(draw); }
+  }
+  const clearPointer = () => { pointer.active = false; pointer.vx = pointer.vy = 0; };
+  const onPointerMove = e => { if (e.pointerType !== 'touch') setPointer(e.clientX, e.clientY); };
+  const onTouch = e => { const t = e.touches[0]; if (t) setPointer(t.clientX, t.clientY); };
+
+  function build() {
+    const key = `${wrap.clientWidth}x${wrap.clientHeight}`;
+    if (key === lastSize) return;
+    lastSize = key;
+    w = wrap.clientWidth;
+    h = wrap.clientHeight;
+    if (!w || h < 20) return;
+    dpr = Math.min(1.5, window.devicePixelRatio || 1);
+    step = w < 640 ? 6 : 9;
+    radius = step * 0.42;
+
+    const mCtx = document.createElement('canvas').getContext('2d');
+    if (!mCtx) return;
+    mCtx.font = fontFor(100);
+    applyTracking(mCtx, 100);
+    const metrics = mCtx.measureText(TEXT);
+    const tw = metrics.actualBoundingBoxLeft + metrics.actualBoundingBoxRight;
+    const th = metrics.actualBoundingBoxAscent + Math.max(0, metrics.actualBoundingBoxDescent);
+    // Stretch big across nearly the full footer width (98%), anchored cleanly behind content without changing footer height
+    const scaleW = (w * 0.98) / tw;
+    const scale = Math.min(scaleW, (h * 0.86) / th);
+    const desc = Math.max(0, metrics.actualBoundingBoxDescent * scale);
+    const bottomPad = w < 640 ? 12 : Math.round(h * 0.025);
+
+    const off = document.createElement('canvas');
+    off.width = w; off.height = h;
+    const offCtx = off.getContext('2d', { willReadFrequently: true });
+    if (!offCtx) return;
+    const px = 100 * scale;
+    offCtx.font = fontFor(px);
+    applyTracking(offCtx, px);
+    offCtx.textBaseline = 'alphabetic';
+    offCtx.fillStyle = '#000';
+    offCtx.fillText(TEXT, (w - tw * scale) / 2 + metrics.actualBoundingBoxLeft * scale, h - desc - bottomPad);
+
+    const data = offCtx.getImageData(0, 0, w, h).data;
+    const xs = [], ys = [];
+    const cols = Math.floor(w / step);
+    const startX = (w - cols * step) / 2 + step / 2;
+    for (let y = h - step / 2; y > 0; y -= step) {
+      for (let c = 0; c < cols; c++) {
+        const x = startX + c * step;
+        if (data[(Math.floor(y) * w + Math.floor(x)) * 4 + 3] > 110) { xs.push(x); ys.push(y); }
+      }
+    }
+
+    count = xs.length;
+    ox = Float32Array.from(xs); oy = Float32Array.from(ys);
+    dx = new Float32Array(count); dy = new Float32Array(count);
+    vx = new Float32Array(count); vy = new Float32Array(count);
+
+    for (const cv of [canvas, baseCanvas]) {
+      cv.width = Math.round(w * dpr);
+      cv.height = Math.round(h * dpr);
+    }
+    canvas.style.width = `${w}px`;
+    canvas.style.height = `${h}px`;
+
+    baseCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    baseCtx.clearRect(0, 0, w, h);
+    baseCtx.fillStyle = PALETTE[0];
+    baseCtx.beginPath();
+    for (let i = 0; i < count; i++) {
+      baseCtx.moveTo(ox[i] + radius, oy[i]);
+      baseCtx.arc(ox[i], oy[i], radius, 0, Math.PI * 2);
+    }
+    baseCtx.fill();
+
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(baseCanvas, 0, 0);
+  }
+
+  new ResizeObserver(() => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(build, lastSize ? 150 : 0);
+  }).observe(wrap);
+
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    if (!visible) clearPointer();
+  }).observe(canvas);
+
+  document.fonts?.load(fontFor(100), TEXT).then(() => { lastSize = ''; build(); });
+
+  if (!reducedMotion) {
+    hitTarget.addEventListener('pointermove', onPointerMove, { passive: true });
+    hitTarget.addEventListener('pointerleave', clearPointer);
+    hitTarget.addEventListener('touchstart', onTouch, { passive: true });
+    hitTarget.addEventListener('touchmove', onTouch, { passive: true });
+    hitTarget.addEventListener('touchend', clearPointer, { passive: true });
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) { cancelAnimationFrame(raf); raf = 0; running = false; clearPointer(); }
   });
 })();
 </script>
